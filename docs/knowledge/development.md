@@ -78,6 +78,4 @@ when touching such code. Imports use module aliases
   families; `AGENTS.md` owns working instructions; this bundle owns architecture detail.
 - Keep each concept's `type`, `title`, `description`, and `sources` accurate, resolve
   source paths from the concept file, and list new concepts in the [index](index.md).
-- Validate the catalog with `eyecode artifacts check ARTIFACTS.yaml --require-complete`
-  when the Eyecode CLI is available.
 - For prose-only changes check frontmatter, links, and `git diff --check`; no tests needed.
