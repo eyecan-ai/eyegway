@@ -3,7 +3,7 @@ export class GenericSettings {}
 export class ImageSettings extends GenericSettings {
 	fit: 'contain' | 'cover';
 
-	constructor(settings: Partial<ImageSettings> = { fit: 'contain' }) {
+	constructor(settings: Partial<ImageSettings> = {}) {
 		super();
 		this.fit = settings.fit ?? 'contain';
 	}
@@ -13,9 +13,9 @@ export class MatrixSettings extends GenericSettings {
 	numFractionDigits: number;
 	maxElements: number;
 
-	constructor(settings: Partial<MatrixSettings> = { numFractionDigits: 3, maxElements: 64 }) {
+	constructor(settings: Partial<MatrixSettings> = {}) {
 		super();
-		this.numFractionDigits = settings.numFractionDigits ?? 2;
+		this.numFractionDigits = settings.numFractionDigits ?? 3;
 		this.maxElements = settings.maxElements ?? 64;
 	}
 }
@@ -23,7 +23,7 @@ export class MatrixSettings extends GenericSettings {
 export class MetadataSettings extends GenericSettings {
 	mode: 'tree' | 'text' | 'table';
 
-	constructor(settings: Partial<MetadataSettings> = { mode: 'tree' }) {
+	constructor(settings: Partial<MetadataSettings> = {}) {
 		super();
 		this.mode = settings.mode ?? 'tree';
 	}
@@ -33,7 +33,7 @@ export class PlotSettings extends GenericSettings {
 	fillParent: boolean;
 	debounce: number;
 
-	constructor(settings: Partial<PlotSettings> = { fillParent: true, debounce: 10 }) {
+	constructor(settings: Partial<PlotSettings> = {}) {
 		super();
 		this.fillParent = settings.fillParent ?? true;
 		this.debounce = settings.debounce ?? 10;
@@ -48,16 +48,7 @@ export class PointCloudSettings extends GenericSettings {
 	pointSize: number;
 	distance: number;
 
-	constructor(
-		settings: Partial<PointCloudSettings> = {
-			background: '#222',
-			gridColor: '#888',
-			gridTile: 0.1,
-			gridSize: 1,
-			pointSize: 0.01,
-			distance: 1.0
-		}
-	) {
+	constructor(settings: Partial<PointCloudSettings> = {}) {
 		super();
 		this.background = settings.background ?? '#222';
 		this.gridColor = settings.gridColor ?? '#888';
