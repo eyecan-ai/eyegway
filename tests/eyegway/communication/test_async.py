@@ -1,7 +1,8 @@
+import pytest
 import redis.asyncio as aioredis
+
 import eyegway.communication.async_channels as ecom
 import eyegway.communication.async_variables as ecov
-import pytest
 
 
 class TestChannels:
@@ -16,7 +17,7 @@ class TestChannels:
             max_size=max_size,
         )
 
-        messages = [f"msg-{idx}".encode('utf-8') for idx in range(max_size)]
+        messages = [f"msg-{idx}".encode() for idx in range(max_size)]
 
         # Push all messages and pop them
         for idx in range(max_size):
@@ -30,7 +31,7 @@ class TestChannels:
             await channel.push(messages[idx % max_size])
         assert await channel.size() == max_size
 
-        for idx in range(max_size):
+        for _ in range(max_size):
             assert await channel.pop(1)
 
         assert await channel.pop(1) is None
@@ -45,7 +46,7 @@ class TestChannels:
             max_size=0,
         )
 
-        messages = [f"msg-{idx}".encode('utf-8') for idx in range(max_size)]
+        messages = [f"msg-{idx}".encode() for idx in range(max_size)]
 
         # Push all messages and pop them
         for idx in range(max_size):
@@ -62,7 +63,7 @@ class TestChannels:
             max_size=max_size,
         )
 
-        messages = [f"msg-{idx}".encode('utf-8') for idx in range(max_size)]
+        messages = [f"msg-{idx}".encode() for idx in range(max_size)]
         reversed_messages = messages[::-1]
 
         # Push all messages and pop them
@@ -77,7 +78,7 @@ class TestChannels:
             await channel.push(messages[idx % max_size])
         assert await channel.size() == max_size
 
-        for idx in range(max_size):
+        for _ in range(max_size):
             assert await channel.pop(1)
 
         assert await channel.pop(1) is None
@@ -92,7 +93,7 @@ class TestChannels:
             max_size=max_size,
         )
 
-        messages = [f"msg-{idx}".encode('utf-8') for idx in range(max_size)]
+        messages = [f"msg-{idx}".encode() for idx in range(max_size)]
         reversed_messages = messages[::-1]
 
         # Push all messages and pop them

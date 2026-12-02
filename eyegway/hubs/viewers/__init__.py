@@ -27,7 +27,6 @@ class HubView(ABC, pyd.BaseModel):
             dict[str, Any]: A dictionary where keys are string indices and values
                             are the elements.
         """
-        pass
 
     def _sync_view(self, hub: MessageHub) -> dict[str, t.Any]:
         """
@@ -166,6 +165,7 @@ class ValueAccumulatorView(HubView):
 
     keys: list[str] = pyd.Field(..., description="Keys")
 
+    # pyrefly: ignore[bad-override]
     def _get_value(self, data: dict[str, t.Any], dotted_key: str) -> t.Any:
         """
         Retrieves the value from a nested dictionary using a dot notation key.

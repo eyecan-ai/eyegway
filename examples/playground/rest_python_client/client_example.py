@@ -72,6 +72,7 @@ class HubsRestAPIClientAsync(pyd.BaseModel):
         packed = epf.PackersFactory.default().pack(data)
         async with httpx.AsyncClient() as client:
             await client.post(
+                # pyrefly: ignore[bad-argument-type]
                 f"http://{self.host}:{self.port}/hubs/{name}/push", data=packed
             )
 

@@ -32,7 +32,6 @@ class DataGenerator(ABC):
         Returns:
             dict[str, Any]: The generated data.
         """
-        pass
 
 
 class DataPusher:
@@ -95,7 +94,7 @@ class RandomWalkGenerator(DataGenerator):
         Returns:
             dict[str, Any]: The generated data point.
         """
-        self.current_value += random.uniform(-1, 1)  # noqa: S311
+        self.current_value += random.uniform(-1, 1)
         return {
             "time": time.time() - start_time,
             "value": self.current_value,
@@ -173,7 +172,7 @@ class DailyProductionGenerator(DataGenerator):
         Returns:
             dict[str, Any]: The generated data point.
         """
-        value = random.uniform(self.min_value, self.max_value)  # noqa: S311
+        value = random.uniform(self.min_value, self.max_value)
         return {"time": time.time() - start_time, "value": value}
 
 
@@ -260,7 +259,7 @@ class DemoDataGenerator(DataGenerator):
             np.ndarray: The generated image.
         """
         # Get the current time in local format
-        current_time = datetime.datetime.now().strftime(  #  noqa: DTZ005
+        current_time = datetime.datetime.now().strftime(
             "%Y-%m-%d %H:%M:%S"
         )
 
@@ -328,7 +327,7 @@ class DemoDataGenerator(DataGenerator):
                 foreground_color=(255, 255, 255),
             ),
             "metadata": {
-                "timestamp": datetime.datetime.now().strftime(  # noqa: DTZ005
+                "timestamp": datetime.datetime.now().strftime(
                     "%Y-%m-%d %H:%M:%S"
                 ),
                 "author": "Eyegway",

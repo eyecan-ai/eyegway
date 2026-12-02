@@ -1,6 +1,6 @@
 import pytest
-import redis.asyncio as aioredis
 import redis
+import redis.asyncio as aioredis
 
 
 @pytest.fixture

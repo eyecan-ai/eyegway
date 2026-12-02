@@ -1,4 +1,5 @@
 import typer as tp
+
 import eyegway.cli.hubs as ech
 
 cli = tp.Typer(name="eyegway", pretty_exceptions_enable=False, no_args_is_help=True)

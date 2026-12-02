@@ -1,7 +1,8 @@
+import pytest
 import redis
+
 import eyegway.communication.channels as ecom
 import eyegway.communication.variables as ecov
-import pytest
 
 
 class TestChannels:
@@ -15,7 +16,7 @@ class TestChannels:
             max_size=max_size,
         )
 
-        messages = [f"msg-{idx}".encode('utf-8') for idx in range(max_size)]
+        messages = [f"msg-{idx}".encode() for idx in range(max_size)]
 
         # Push all messages and pop them
         for idx in range(max_size):
@@ -29,7 +30,7 @@ class TestChannels:
             channel.push(messages[idx % max_size])
         assert channel.size() == max_size
 
-        for idx in range(max_size):
+        for _ in range(max_size):
             assert channel.pop(1)
 
         assert channel.pop(1) is None
@@ -43,7 +44,7 @@ class TestChannels:
             max_size=0,
         )
 
-        messages = [f"msg-{idx}".encode('utf-8') for idx in range(max_size)]
+        messages = [f"msg-{idx}".encode() for idx in range(max_size)]
 
         # Push all messages and pop them
         for idx in range(max_size):
@@ -59,7 +60,7 @@ class TestChannels:
             max_size=max_size,
         )
 
-        messages = [f"msg-{idx}".encode('utf-8') for idx in range(max_size)]
+        messages = [f"msg-{idx}".encode() for idx in range(max_size)]
         reversed_messages = messages[::-1]
 
         # Push all messages and pop them
@@ -74,7 +75,7 @@ class TestChannels:
             channel.push(messages[idx % max_size])
         assert channel.size() == max_size
 
-        for idx in range(max_size):
+        for _ in range(max_size):
             assert channel.pop(1)
 
         assert channel.pop(1) is None
@@ -88,7 +89,7 @@ class TestChannels:
             max_size=max_size,
         )
 
-        messages = [f"msg-{idx}".encode('utf-8') for idx in range(max_size)]
+        messages = [f"msg-{idx}".encode() for idx in range(max_size)]
         reversed_messages = messages[::-1]
 
         # Push all messages and pop them

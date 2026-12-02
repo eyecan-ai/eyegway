@@ -4,25 +4,23 @@ from abc import ABC, abstractmethod
 
 import cv2
 import numpy as np
-import pipelime.items as pli
 import pipelime.sequences as pls
 import pipelime.stages as pst
 import pydantic as pyd
 
-import eyegway.hubs as eh
 import eyegway.hubs.asyn as eha
 import eyegway.hubs.connectors as ehc
 import eyegway.hubs.connectors.pipelime as ehcp
-import eyegway.utils as eut
 
 
 class StageDrawing(pst.SampleStage):
     def __call__(self, x: pls.Sample) -> pls.Sample:
         image = x["backl_image"]()
+        # pyrefly: ignore[missing-attribute]
         h, w = image.shape[:2]
 
         # draw random circles with opencv
-        for i in range(10):
+        for _ in range(10):
             cx = np.random.randint(0, w)
             cy = np.random.randint(0, h)
             radius = np.random.randint(0, 100)
@@ -31,6 +29,7 @@ class StageDrawing(pst.SampleStage):
                 np.random.randint(0, 255),
                 np.random.randint(0, 255),
             )
+            # pyrefly: ignore[no-matching-overload]
             cv2.circle(image, (cx, cy), radius, color, -1)
         return x.set_value("backl_image", image)
 

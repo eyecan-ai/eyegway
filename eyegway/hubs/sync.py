@@ -141,6 +141,7 @@ class MessageHub:
         variables = self.redis.keys(
             f"{eh.HubsParametrization.variable_name(self.name, '*')}"
         )
+        # pyrefly: ignore[missing-attribute]
         variables = [variable.decode() for variable in variables]
         variables = eh.HubsParametrization.retrieve_variables_names_from_list(variables)
         if not include_privates:
@@ -160,6 +161,7 @@ class MessageHub:
     ) -> ecov.SharedVariable:
         variable_name = eh.HubsParametrization.variable_name(self.name, name, private)
         variable = ecov.SharedVariable(self.redis, variable_name)
+        # pyrefly: ignore[unsupported-operation]
         self._variables[name] = variable
         return variable
 
@@ -184,6 +186,7 @@ class MessageHub:
         variable = self._create_variable(name, False)
         variable.delete()
         if name in self._variables:
+            # pyrefly: ignore[unsupported-operation]
             del self._variables[name]
 
     @staticmethod
@@ -211,6 +214,7 @@ class MessageHubManager:
 
     def list(self) -> builtins.list[str]:
         channels = self.redis.keys(f"{eh.HubsParametrization.HUBS_PREFIX}*")
+        # pyrefly: ignore[missing-attribute]
         channels = [channel.decode() for channel in channels]
         return eh.HubsParametrization.retrieve_hubs_names_from_channel_list(channels)
 

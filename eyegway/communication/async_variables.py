@@ -20,6 +20,7 @@ class AsyncSharedVariable:
         output = await self.redis.get(self.variable_name)
         if output is None:
             return None
+        # pyrefly: ignore[bad-argument-type]
         return pickle.loads(output)
 
     async def delete(self):

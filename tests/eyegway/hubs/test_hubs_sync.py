@@ -1,4 +1,3 @@
-import typing as t
 
 import pytest
 import redis
@@ -181,7 +180,7 @@ class TestMessageHub:
         assert len(_hub().list_variables()) == 0
 
         variables = {"alpha": 1, "beta": False, "gamma": 3.14}
-        for key, value in variables.items():
+        for key in variables:
             assert _hub().get_variable_value(key) is None
 
         for key, value in variables.items():
@@ -198,22 +197,22 @@ class TestMessageHub:
 
         assert len(_hub().list_variables()) == len(variables)
 
-        for key in variables.keys():
-            assert _hub().get_variable_value(key) == variables[key]
+        for key, value in variables.items():
+            assert _hub().get_variable_value(key) == value
 
         assert len(_hub().list_variables()) == len(variables)
 
-        for key in variables.keys():
-            assert _hub().get_variable_value(key) == variables[key]
+        for key, value in variables.items():
+            assert _hub().get_variable_value(key) == value
 
-        for key in variables.keys():
+        for key in variables:
             _hub().delete_variable(key)
 
-        for key in variables.keys():
+        for key in variables:
             assert _hub().get_variable_value(key) is None
 
     def test_factory_only_creation(self):
-        hub = ehs.MessageHub.create("test")
+        ehs.MessageHub.create("test")
 
     def test_factory(self):
 
@@ -283,4 +282,4 @@ class TestMessageHubManager:
         assert len(manager.list()) == 0
 
     def test_creation(self):
-        hub = ehs.MessageHubManager.create()
+        ehs.MessageHubManager.create()

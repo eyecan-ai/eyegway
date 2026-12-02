@@ -1,8 +1,10 @@
-import eyegway.hubs.sync as ehs
-import numpy as np
-import time
 import threading as th
+import time
+
 import loguru
+import numpy as np
+
+import eyegway.hubs.sync as ehs
 
 if __name__ == '__main__':
 
@@ -14,7 +16,9 @@ if __name__ == '__main__':
 
         while True:
             data = hub.pop()
+            # pyrefly: ignore[unsupported-operation]
             loguru.logger.info(f"Received data: {data['timestamp']}")
+            # pyrefly: ignore[unsupported-operation]
             if data["close"]:
                 break
 

@@ -10,7 +10,7 @@ threading.Thread(target=rand_pusher.run_sync, daemon=True).start()
 #######################################################################
 
 # from multi_trace.py
-from eyegway.utils.plotting import Plot  # noqa
+from eyegway.utils.plotting import Plot
 
 years = ["2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009"]
 money = ["39.7", "41.9", "44.6", "46.8", "49.8", "53.1", "56.9", "61.8", "65.7", "67.1"]
@@ -38,7 +38,7 @@ first_plot = Plot.from_dict(first_plot_config)
 # from single_trace_moving.py
 
 import time  # noqa
-from eyegway.hubs.viewers import ValueAccumulatorView  # noqa
+from eyegway.hubs.viewers import ValueAccumulatorView
 
 stock_price = {"type": "scatter", "x": [], "y": []}
 second_plot_config = {"data": [stock_price]}
@@ -50,15 +50,15 @@ hub = MessageHub.create("my_plot_hub")
 hub.clear()
 
 source_hub = MessageHub.create("stock_price_hub")
-print("Data generation and plot updating started...")  # noqa
+print("Data generation and plot updating started...")
 while True:
     accumulator = ValueAccumulatorView(keys=["time", "value"])
     data = accumulator._sync_view(source_hub)
     second_plot.update({"data": [{"x": data["time"], "y": data["value"]}]})
     hub.push(
         {
-            **{"my_first_plot": first_plot.to_dict()},
-            **{"my_second_plot": second_plot.to_dict()},
+            "my_first_plot": first_plot.to_dict(),
+            "my_second_plot": second_plot.to_dict(),
         }
     )
     time.sleep(0.5)

@@ -1,3 +1,4 @@
+# pyrefly: ignore[missing-import]
 from pynpm import NPMPackage
 
 pkg = NPMPackage('../../../web/eyegway-svelte/package.json')

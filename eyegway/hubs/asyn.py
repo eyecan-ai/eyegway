@@ -144,6 +144,7 @@ class AsyncMessageHub:
         variables = await self.redis.keys(
             f"{eh.HubsParametrization.variable_name(self.name, '*')}"
         )
+        # pyrefly: ignore[missing-attribute]
         variables = [variable.decode() for variable in variables]
         variables = eh.HubsParametrization.retrieve_variables_names_from_list(variables)
         if not include_privates:
@@ -214,6 +215,7 @@ class AsyncMessageHubManager:
 
     async def list(self) -> builtins.list[str]:
         channels = await self.redis.keys(f"{eh.HubsParametrization.HUBS_PREFIX}*")
+        # pyrefly: ignore[missing-attribute]
         channels = [channel.decode() for channel in channels]
         return eh.HubsParametrization.retrieve_hubs_names_from_channel_list(channels)
 

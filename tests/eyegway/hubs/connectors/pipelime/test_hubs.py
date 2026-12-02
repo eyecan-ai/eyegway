@@ -1,12 +1,12 @@
+import pathlib as pl
+
+import pipelime.sequences as pls
+import pytest
+
 import eyegway.hubs as eh
 import eyegway.hubs.asyn as eha
-import eyegway.hubs.sync as ehs
 import eyegway.hubs.connectors.pipelime as ehcp
-import pytest
-import pathlib as pl
-import pipelime.sequences as pls
-import pipelime.items as pli
-import typing as t
+import eyegway.hubs.sync as ehs
 
 
 ## Valid Dataset contains items supported by the default connector
