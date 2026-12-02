@@ -7,7 +7,6 @@ import eyegway.packers.factory as epf
 
 
 class TestHubsRestAPI:
-
     @pytest.mark.asyncio
     async def test_lifecycle(self):
         api = erha.HubsRestAPI(config=eh.HubsConfig(redis_host="fakeredis"))
@@ -19,7 +18,6 @@ class TestHubsRestAPI:
         async with AsyncClient(
             transport=ASGITransport(app=api), base_url="http://test"
         ) as tc:
-
             response = await tc.post(f"/hubs/{hub_name}/clear_history")
             assert response.status_code == 200
 

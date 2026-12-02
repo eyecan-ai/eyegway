@@ -22,7 +22,6 @@ def valid_dataset_folder() -> pl.Path:
 
 
 class TestPipelimeConnector:
-
     @pytest.mark.asyncio
     async def test_async_valid(self, valid_dataset_folder: pl.Path):
 

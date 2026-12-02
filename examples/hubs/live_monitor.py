@@ -4,8 +4,7 @@ import time
 import eyegway.hubs as eh
 import eyegway.hubs.sync as ehs
 
-if __name__ == '__main__':
-
+if __name__ == "__main__":
     # make sure this hub is empty otherwise the example may not work
     hub_name = "test_live_monitor"
     tick_time = 0.1
@@ -28,7 +27,7 @@ if __name__ == '__main__':
                 if data is None:
                     table.add_row(str(off), "None", "None")
                 else:
-                    table.add_row(str(off), f'{data["time"]:.4f}', str(data["counter"]))
+                    table.add_row(str(off), f"{data['time']:.4f}", str(data["counter"]))
 
             return table
 

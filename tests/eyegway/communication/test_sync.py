@@ -6,7 +6,6 @@ import eyegway.communication.variables as ecov
 
 
 class TestChannels:
-
     def test_fifo_channels(self, redis_test_mock_sync: redis.Redis):
 
         max_size = 100
@@ -115,7 +114,6 @@ class TestChannels:
 
 
 class TestVariables:
-
     def test_variables(self, redis_test_mock_sync: redis.Redis):
 
         values = [

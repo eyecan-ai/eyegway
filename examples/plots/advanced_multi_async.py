@@ -8,7 +8,6 @@ from eyegway.hubs.viewers import ValueAccumulatorView
 from eyegway.utils.plotting import Plot
 
 if __name__ == "__main__":
-
     import asyncio
 
     async def main():

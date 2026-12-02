@@ -6,7 +6,6 @@ import eyegway.communication.async_variables as ecov
 
 
 class TestChannels:
-
     @pytest.mark.asyncio
     async def test_fifo_channels(self, redis_test_mock_async: aioredis.Redis):
 
@@ -119,7 +118,6 @@ class TestChannels:
 
 
 class TestVariables:
-
     @pytest.mark.asyncio
     async def test_variables(self, redis_test_mock_async: aioredis.Redis):
 

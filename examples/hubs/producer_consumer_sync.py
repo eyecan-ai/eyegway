@@ -6,8 +6,7 @@ import numpy as np
 
 import eyegway.hubs.sync as ehs
 
-if __name__ == '__main__':
-
+if __name__ == "__main__":
     hub_name = "test"  # make sure this hub is empty otherwise the example may not work
     tick_time = 0.3
 

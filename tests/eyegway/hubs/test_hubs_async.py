@@ -1,4 +1,3 @@
-
 import pytest
 import redis.asyncio as aioredis
 

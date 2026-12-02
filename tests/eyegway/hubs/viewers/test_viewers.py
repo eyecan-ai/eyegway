@@ -12,7 +12,6 @@ from eyegway.hubs.viewers import (
 
 
 class TestSequentialDictView:
-
     def test_empty_list(self):
         view = SequentialDictView()
         hub = MagicMock(spec=MessageHub)
@@ -78,7 +77,6 @@ class TestSequentialDictView:
 
 
 class TestReverseSequentialDictView:
-
     def test_empty_list(self):
         view = ReverseSequentialDictView()
         hub = MagicMock(spec=MessageHub)
@@ -144,7 +142,6 @@ class TestReverseSequentialDictView:
 
 
 class TestValueAccumulatorView:
-
     @pytest.fixture
     def view(self) -> ValueAccumulatorView:
         return ValueAccumulatorView(keys=["a.b", "c.d.e"])

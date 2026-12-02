@@ -259,9 +259,7 @@ class DemoDataGenerator(DataGenerator):
             np.ndarray: The generated image.
         """
         # Get the current time in local format
-        current_time = datetime.datetime.now().strftime(
-            "%Y-%m-%d %H:%M:%S"
-        )
+        current_time = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
         # Calculate the position to write the text in the middle
         font = cv2.FONT_HERSHEY_SIMPLEX
@@ -327,9 +325,7 @@ class DemoDataGenerator(DataGenerator):
                 foreground_color=(255, 255, 255),
             ),
             "metadata": {
-                "timestamp": datetime.datetime.now().strftime(
-                    "%Y-%m-%d %H:%M:%S"
-                ),
+                "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 "author": "Eyegway",
                 "description": "This is the demo data generator output",
                 "counter": self.counter,
