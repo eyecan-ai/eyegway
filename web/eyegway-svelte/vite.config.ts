@@ -9,5 +9,5 @@ export default defineConfig({
 	ssr: {
 		noExternal: ['three']
 	},
-	envPrefix: 'EYEGWAY_',
+	envPrefix: 'EYEGWAY_'
 });
