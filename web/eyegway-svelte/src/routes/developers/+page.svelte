@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { EyegwayHubClient } from '$lib/Eyegway.js';
 	import { HubsPreferences, ServerPreferences } from '$lib/Stores.js';
-	import { DataExtractor } from '$lib/components/mosaic/MosaicModel.js';
-	import ViewGeneric from '$lib/components/mosaic/views/ViewGeneric.svelte';
+	import { DataExtractor } from '$lib/components/panels/PaneModel.js';
+	import { GenericSettings } from '$lib/components/panels/settings/SettingsModel.js';
+	import ViewGeneric from '$lib/components/panels/views/ViewGeneric.svelte';
 	import { JSONEditor } from 'svelte-jsoneditor';
 
 	let hubName: string = $HubsPreferences.activeHub ? $HubsPreferences.activeHub : '';
@@ -154,7 +155,10 @@
 			<div class="column is-8">
 				<div class="view-container">
 					{#if extractedData}
-						<ViewGeneric userData={extractedData} />
+						<ViewGeneric
+							userData={extractedData}
+							userSettings={DataExtractor.getSettingsType(extractedData, new GenericSettings())}
+						/>
 					{/if}
 				</div>
 			</div>

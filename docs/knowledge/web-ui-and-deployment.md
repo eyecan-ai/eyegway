@@ -31,9 +31,9 @@ parameters in a configurable grid of tiles.
 | `src/lib/Eyegway.ts` | REST client, msgpack codec, tensor/image classes. |
 | `src/lib/Parameters.ts` | Reads the `PUBLIC_EYEGWAY_*` settings from the dynamic public environment. |
 | `src/lib/Stores.ts` | Preferences persisted in the browser (`svelte-persisted-store`). |
-| `src/lib/components/{hubs,mosaic,panels,settings}` | Hub selection/controls, tile layouts, and per-value viewers. |
+| `src/lib/components/{hubs,panels,settings}` | Hub selection/controls, tile layouts, and per-value viewers. |
 | `static/{themes,layouts}` | JSON themes and layouts selectable through settings. |
-| `src/routes/` | The main page plus `mosaic` and `developers` pages. |
+| `src/routes/` | The main page plus the `developers` page. |
 
 Settings are listed in [`.env.example`](../../web/eyegway-svelte/.env.example):
 `PUBLIC_EYEGWAY_HOST` (REST base URL, default `http://localhost:55221`),
