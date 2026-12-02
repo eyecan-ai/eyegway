@@ -39,7 +39,9 @@ before adding a packer, connector, route, or command.
 - The CLI has no automated tests. `eyegway_hubs_redis_host=fakeredis` gives each
   process its own empty in-memory Redis, so it cannot verify cross-process behavior.
 - The web UI is checked separately with `yarn lint`, `yarn check` and `yarn test` in
-  `web/eyegway-svelte` after `task web:install`.
+  `web/eyegway-svelte` after `task web:install`. `yarn test` runs the Playwright smoke
+  tests, which need a browser installed once with `yarn playwright install chromium`,
+  and then the Vitest unit tests.
 - For documentation-only changes, check frontmatter, local links and source paths, and
   `git diff --check`. Runtime tests are unnecessary for prose-only changes.
 

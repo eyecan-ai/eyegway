@@ -40,7 +40,7 @@ Async tests are marked with `@pytest.mark.asyncio`.
 | Packers, image encoding | [`tests/eyegway/packers/`](../../tests/eyegway/packers/) |
 | Generators, plots | [`tests/eyegway/utils/`](../../tests/eyegway/utils/) |
 | CLI | No automated tests; check `eyegway hubs --help` and use `eyegway_hubs_redis_host=fakeredis` only for single-process experiments, because each process gets its own empty fake. |
-| Web UI | `yarn lint`, `yarn check`, `yarn test` in [`web/eyegway-svelte`](../../web/eyegway-svelte/) (needs `task web:install`). |
+| Web UI | `yarn lint`, `yarn check`, `yarn test` in [`web/eyegway-svelte`](../../web/eyegway-svelte/) (needs `task web:install`, and once `yarn playwright install chromium` for the Playwright tests). |
 
 ## Packaging and release
 
