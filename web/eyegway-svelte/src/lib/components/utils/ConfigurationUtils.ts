@@ -12,7 +12,7 @@ const ConfigurationModelSchema = z
 
 export type ConfigurationModel = z.infer<typeof ConfigurationModelSchema>;
 
-export class ConfigurationUtils<ConfigurationModel> {
+export class ConfigurationUtils<ConfigurationModel extends { id: number }> {
 	protected configurationName: string;
 	protected defaultValueSchema: z.ZodType<ConfigurationModel>;
 	protected configOptionsURLs?: string[];
@@ -103,9 +103,8 @@ export class ConfigurationUtils<ConfigurationModel> {
 	async saveConfigurationToFile(): Promise<void> {
 		if (browser) {
 			const configuration = get(await this.getStore());
-			// @ts-ignore
 			// Omit the default property from the configuration
-			const { default: _, ...configWithoutDefault } = configuration;
+			const { default: _, ...configWithoutDefault } = configuration as Record<string, unknown>;
 			const configurationName = prompt(
 				'Please enter configuration name',
 				this.configurationName + '_' + new Date().toISOString()
@@ -140,7 +139,6 @@ export class ConfigurationUtils<ConfigurationModel> {
 		return new Promise((resolve, reject) => {
 			if (this.configOptions) {
 				const configuration = get(store);
-				// @ts-ignore
 				const activeOption = pipe(
 					Object.entries(this.configOptions),
 					find(([_, value]) => value.id === configuration.id)

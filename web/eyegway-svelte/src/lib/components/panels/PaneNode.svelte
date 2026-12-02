@@ -11,9 +11,9 @@
 	export let draggingStep = 1;
 
 	export let pane: PaneConfiguration;
-	export let editMode;
-	export let dataStream;
-	export let tips;
+	export let editMode: boolean;
+	export let dataStream: unknown;
+	export let tips: string[];
 
 	let showPercentage: boolean = false;
 
@@ -41,11 +41,11 @@
 
 		// Round size to nearest multiple of draggingStep
 		child.size = Math.round(size / draggingStep) * draggingStep;
-		if (apis[index]) apis[index].resize(child.size);
+		apis[index]?.resize(child.size);
 		dispatchUpdate();
 	}
 
-	function handleDraggingChange(child: PaneConfiguration) {
+	function handleDraggingChange() {
 		showPercentage = false; // Hide percentage when finished dragging
 		dispatchUpdate();
 	}
@@ -63,7 +63,7 @@
 			<Pane
 				defaultSize={child.size}
 				style={'overflow: hidden'}
-				onResize={(size, _) => {
+				onResize={(size) => {
 					handleResize(child, index, size);
 				}}
 				bind:pane={apis[index]}
@@ -79,7 +79,7 @@
 			</Pane>
 			{#if editMode}
 				{#if pane.children.length > 1 && pane.children.indexOf(child) < pane.children.length - 1}
-					<PaneResizer onDraggingChange={() => handleDraggingChange(child)}>
+					<PaneResizer onDraggingChange={handleDraggingChange}>
 						<PaneHandle direction={pane.split} percentage={child.size} {showPercentage} />
 					</PaneResizer>
 				{/if}

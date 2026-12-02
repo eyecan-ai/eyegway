@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, Separator, Pane, ThemeUtils, List, type ListOptions } from 'svelte-tweakpane-ui';
+	import { Button, Separator, Pane, List, type ListOptions } from 'svelte-tweakpane-ui';
 	import { ImageSettings } from './SettingsModel.js';
 
 	export let userSettings: ImageSettings | null = null;

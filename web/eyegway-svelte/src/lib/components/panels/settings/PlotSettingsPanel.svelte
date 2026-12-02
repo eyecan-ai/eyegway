@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Checkbox, Separator, Button, Pane, Slider, ThemeUtils } from 'svelte-tweakpane-ui';
+	import { Checkbox, Separator, Button, Pane, Slider } from 'svelte-tweakpane-ui';
 	import { PlotSettings } from './SettingsModel.js';
 
 	export let userSettings: PlotSettings | null;

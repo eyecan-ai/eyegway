@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, List, type ListOptions, Pane, ThemeUtils, Separator } from 'svelte-tweakpane-ui';
+	import { Button, List, type ListOptions, Pane, Separator } from 'svelte-tweakpane-ui';
 	import { MetadataSettings } from './SettingsModel.js';
 
 	export let userSettings: MetadataSettings | null;

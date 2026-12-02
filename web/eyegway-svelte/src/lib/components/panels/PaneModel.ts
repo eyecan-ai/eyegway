@@ -8,6 +8,7 @@ import {
 	type GenericSettings
 } from './settings/SettingsModel.js';
 import { z } from 'zod';
+import type { Config, Data, Layout } from 'svelte-plotly.js';
 
 export class GenericData {}
 
@@ -40,19 +41,19 @@ export class DataPointCloud extends GenericData {
 }
 
 export class DataMetadata extends GenericData {
-	data: any = {};
-	constructor(data: any) {
+	data: unknown = {};
+	constructor(data: unknown) {
 		super();
 		this.data = data;
 	}
 }
 
 export class DataPlot extends GenericData {
-	data: any = {};
-	layout: any = {};
-	config: any = {};
+	data: Data[] = [];
+	layout: Partial<Layout> = {};
+	config: Partial<Config> = {};
 
-	constructor(data: any, layout: any, config: any) {
+	constructor(data: Data[], layout: Partial<Layout>, config: Partial<Config>) {
 		super();
 		this.data = data;
 		this.layout = layout;
@@ -72,13 +73,13 @@ export class DataExtractor {
 	 * @param dotNotation The dot notation path
 	 * @returns The value of the path if exists, undefined otherwise
 	 */
-	static _(obj: any, dotNotation: string) {
+	static _(obj: unknown, dotNotation: string): unknown {
 		const keys = dotNotation.split('.');
 		let value = obj;
 
 		for (const key of keys) {
-			if (key in value) {
-				value = value[key];
+			if (typeof value === 'object' && value !== null && key in value) {
+				value = (value as Record<string, unknown>)[key];
 			} else {
 				return undefined;
 			}
@@ -92,16 +93,22 @@ export class DataExtractor {
 	 * @param value The value to parse
 	 * @returns The parsed value or null if it's not possible
 	 */
-	static parse(value: any): DataGenericType | null {
+	static parse(value: unknown): DataGenericType | null {
 		if (value instanceof EyegwayImage) {
 			return new DataImage(value.imageUrl());
 		} else if (value instanceof EyegwayTensor) {
 			return new DataTensor(value);
 		} else if (value instanceof Object) {
-			if (value.vertices && value.vertices instanceof EyegwayTensor) {
-				return new DataPointCloud(value.vertices, value.colors);
-			} else if (value.data && value.layout && value.config) {
-				return new DataPlot(value.data, value.layout, value.config);
+			const fields = value as Record<string, unknown>;
+			if (fields.vertices instanceof EyegwayTensor) {
+				const colors = fields.colors instanceof EyegwayTensor ? fields.colors : null;
+				return new DataPointCloud(fields.vertices, colors);
+			} else if (fields.data && fields.layout && fields.config) {
+				return new DataPlot(
+					fields.data as Data[],
+					fields.layout as Partial<Layout>,
+					fields.config as Partial<Config>
+				);
 			} else {
 				return new DataMetadata(value);
 			}
@@ -119,7 +126,7 @@ export class DataExtractor {
 	 * @param key the key to pick
 	 * @returns the parsed value or null if it's not possible
 	 */
-	static pickAndParse(data: any | null, key: string): DataGenericType | null {
+	static pickAndParse(data: unknown, key: string): DataGenericType | null {
 		if (data === null) {
 			return null;
 		}
@@ -127,7 +134,7 @@ export class DataExtractor {
 		return DataExtractor.parse(pickedData);
 	}
 
-	static getSettingsType(data: DataGenericType, settings: GenericSettings): GenericSettings {
+	static getSettingsType(data: DataGenericType | null, settings: GenericSettings): GenericSettings {
 		if (data instanceof DataImage) {
 			return new ImageSettings(settings);
 		} else if (data instanceof DataTensor) {
@@ -212,7 +219,7 @@ export function removePane(parentPane: PaneConfiguration, paneToDelete: PaneConf
 	}
 
 	// Recursively search in child panes
-	for (let child of parentPane.children) {
+	for (const child of parentPane.children) {
 		if (removePane(child, paneToDelete)) {
 			return true;
 		}

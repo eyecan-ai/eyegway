@@ -14,12 +14,11 @@
 	import { onDestroy } from 'svelte';
 
 	export let hubName: string | null = null;
-	export let data: any | null = null;
+	export let data: unknown = null;
 	export let iconSize: number = 18;
 	let hubClient: EyegwayHubClient | null = null;
 	let historyFrozen: boolean = false;
 	let historySize: number = -1;
-	let bufferSize: number = -1;
 	let dataPointer: number = 0;
 	let autoPlay: boolean = true;
 	let autoPlayMs: number = 500;
@@ -32,7 +31,6 @@
 		if (hubClient === null) return;
 		try {
 			historySize = await hubClient.historySize();
-			bufferSize = await hubClient.bufferSize();
 			historyFrozen = await hubClient.isHistoryFrozen();
 			if (historyFrozen) {
 				autoPlay = false;
@@ -46,7 +44,6 @@
 		if (hubClient === null) return;
 		try {
 			historySize = await hubClient.historySize();
-			bufferSize = await hubClient.bufferSize();
 			historyFrozen = await hubClient.isHistoryFrozen();
 			data = await hubClient.last(-dataPointer);
 		} catch (e) {
@@ -216,7 +213,6 @@
 							<div class="dropdown-content settings">
 								<div class="dropdown-item">
 									<div class="field">
-										<!-- svelte-ignore a11y-label-has-associated-control -->
 										<div class="control">
 											<Stepper
 												bind:value={autoPlayMs}

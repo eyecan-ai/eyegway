@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, Color, Separator, Pane, Slider, ThemeUtils } from 'svelte-tweakpane-ui';
+	import { Button, Color, Separator, Pane, Slider } from 'svelte-tweakpane-ui';
 	import { PointCloudSettings } from './SettingsModel.js';
 
 	export let userSettings: PointCloudSettings | null;

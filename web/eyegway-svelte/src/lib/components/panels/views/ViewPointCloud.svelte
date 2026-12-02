@@ -3,12 +3,24 @@
 	import { Grid, OrbitControls } from '@threlte/extras';
 	import type { DataPointCloud } from '../PaneModel.js';
 	import type { PointCloudSettings } from '../settings/SettingsModel.js';
+	import type { BufferAttribute, BufferGeometry, PerspectiveCamera } from 'three';
 
 	export let userData: DataPointCloud | null = null;
 	export let userSettings: PointCloudSettings | null = null;
 	export let width: number = 100;
 	export let height: number = 100;
 	let container: HTMLElement;
+
+	function lookAtOrigin({ ref }: { ref: PerspectiveCamera }) {
+		ref.lookAt(0, 0, 0);
+	}
+
+	function attachAttribute(name: string) {
+		return (parent: BufferGeometry, self: BufferAttribute) => {
+			parent.setAttribute(name, self);
+			return () => {};
+		};
+	}
 
 	$: {
 		if (container && container.parentElement) {
@@ -39,9 +51,7 @@
 				far={20000}
 				position={[userSettings.distance, userSettings.distance, userSettings.distance]}
 				up={[0, 0, 1]}
-				on:create={({ ref }) => {
-					ref.lookAt(0, 0, 0);
-				}}
+				on:create={lookAtOrigin}
 			>
 				<OrbitControls autoRotate />
 			</T.PerspectiveCamera>
@@ -50,27 +60,15 @@
 				<T.BufferGeometry>
 					<T.BufferAttribute
 						args={[userData.vertices.data, 3]}
-						attach={(parent, self) => {
-							parent.setAttribute('position', self);
-							return () => {};
-						}}
+						attach={attachAttribute('position')}
 					/>
 
 					{#if userData.colors != null}
-						<T.BufferAttribute
-							args={[userData.colors.data, 3]}
-							attach={(parent, self) => {
-								parent.setAttribute('color', self);
-								return () => {};
-							}}
-						/>
+						<T.BufferAttribute args={[userData.colors.data, 3]} attach={attachAttribute('color')} />
 					{:else}
 						<T.BufferAttribute
 							args={[userData.vertices.data, 3]}
-							attach={(parent, self) => {
-								parent.setAttribute('color', self);
-								return () => {};
-							}}
+							attach={attachAttribute('color')}
 						/>
 					{/if}
 				</T.BufferGeometry>

@@ -13,7 +13,7 @@
 	import { updateCSSVariables } from '$lib/components/panels/style/StyleConfigurationPanel.js';
 	import type { StyleConfiguration } from '$lib/components/panels/style/StyleModel.js';
 
-	let sharedData: any[] = [];
+	let sharedData: unknown = [];
 	let editableMosaic: boolean = false;
 	let showControls: boolean = false;
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, Separator, Pane, Slider, ThemeUtils } from 'svelte-tweakpane-ui';
+	import { Button, Separator, Pane, Slider } from 'svelte-tweakpane-ui';
 	import { MatrixSettings } from './SettingsModel.js';
 
 	export let userSettings: MatrixSettings | null;
