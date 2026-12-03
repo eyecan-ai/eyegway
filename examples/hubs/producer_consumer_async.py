@@ -1,12 +1,12 @@
-import eyegway.hubs.asyn as eha
-import numpy as np
 import asyncio
-import time
 import threading as th
+
 import loguru
+import numpy as np
 
-if __name__ == '__main__':
+import eyegway.hubs.asyn as eha
 
+if __name__ == "__main__":
     hub_name = "test"  # make sure this hub is empty otherwise the example may not work
     tick_time = 0.3
 
@@ -15,7 +15,9 @@ if __name__ == '__main__':
 
         while True:
             data = await hub.pop()
+            # pyrefly: ignore[unsupported-operation]
             loguru.logger.info(f"Received data: {data['timestamp']}")
+            # pyrefly: ignore[unsupported-operation]
             if data["close"]:
                 break
 

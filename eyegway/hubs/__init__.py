@@ -92,6 +92,7 @@ class HubsConfig(pyds.BaseSettings):
                 # TimeoutError instead of blocking indefinitely. To maintain the
                 # previous behavior, we force socket_timeout=None here (only if not
                 # explicitly set by the user in redis_extra_options)
+                # pyrefly: ignore[bad-argument-type]
                 **{"socket_timeout": None, **config.redis_extra_options},
             )
 
@@ -114,5 +115,6 @@ class HubsConfig(pyds.BaseSettings):
                 # TimeoutError instead of blocking indefinitely. To maintain the
                 # previous behavior, we force socket_timeout=None here (only if not
                 # explicitly set by the user in redis_extra_options)
+                # pyrefly: ignore[bad-argument-type]
                 **{"socket_timeout": None, **config.redis_extra_options},
             )

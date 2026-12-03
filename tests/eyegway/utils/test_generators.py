@@ -11,7 +11,6 @@ import eyegway.utils.generators as eug
 
 
 class TestDemoData:
-
     def test_random_walk_generator(self):
         generator = eug.RandomWalkGenerator()
         data = generator.generate()
@@ -104,7 +103,6 @@ def test_data_pusher_sync(redis_test_mock_sync):
     data_pusher = eug.DataPusher(generator, hub, interval=0.1)
 
     with patch("time.sleep", return_value=None) as mock_sleep:
-
         mock_sleep.side_effect = [None, None, KeyboardInterrupt]
 
         data_pusher.run_sync()

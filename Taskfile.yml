@@ -1,0 +1,107 @@
+version: '3'
+
+vars:
+  PYTHON: python3
+  VENV: .venv
+  WEB_DIR: web/eyegway-svelte
+
+tasks:
+  default:
+    desc: "Show available tasks"
+    cmds:
+      - task --list
+
+  venv:
+    desc: "Create the .venv virtual environment (no-op if it already exists)"
+    status:
+      - test -x {{.VENV}}/bin/python
+    cmds:
+      - "{{.PYTHON}} -m venv {{.VENV}}"
+      - "{{.VENV}}/bin/python -m pip install --upgrade pip"
+
+  install:
+    desc: "Create .venv and install eyegway with its test and lint tools in it"
+    deps: [venv]
+    cmds:
+      - "{{.VENV}}/bin/python -m pip install -e '.[tests,lint]'"
+
+  test:
+    desc: "Run the Python tests in .venv (extra pytest arguments after --)"
+    deps: [install]
+    cmds:
+      - "{{.VENV}}/bin/python -m pytest {{.CLI_ARGS}}"
+
+  lint:
+    desc: "Lint the Python code with ruff (extra ruff arguments after --, e.g. --fix)"
+    deps: [install]
+    cmds:
+      - "{{.VENV}}/bin/ruff check {{.CLI_ARGS}} ."
+
+  format:
+    desc: "Format the Python code with ruff (use format:check to only verify)"
+    deps: [install]
+    cmds:
+      - "{{.VENV}}/bin/ruff format {{.CLI_ARGS}} ."
+
+  format:check:
+    desc: "Check the Python formatting with ruff without changing files"
+    deps: [install]
+    cmds:
+      - "{{.VENV}}/bin/ruff format --check --diff {{.CLI_ARGS}} ."
+
+  typecheck:
+    desc: "Type check the Python code with pyrefly"
+    deps: [install]
+    cmds:
+      - "{{.VENV}}/bin/pyrefly check {{.CLI_ARGS}}"
+
+  wheel:build:
+    desc: "Build the python wheel and sdist into dist/"
+    deps: [venv]
+    cmds:
+      - "{{.VENV}}/bin/python -m pip install build"
+      - rm -rf dist && mkdir dist
+      - "{{.VENV}}/bin/python -m build"
+
+  web:install:
+    desc: "Install the web UI dependencies with yarn"
+    dir: "{{.WEB_DIR}}"
+    cmds:
+      - corepack enable
+      - yarn install
+
+  web:dev:
+    desc: "Run the web UI in dev mode (expects the REST server on localhost:55221)"
+    dir: "{{.WEB_DIR}}"
+    deps: [web:install]
+    cmds:
+      - yarn dev
+
+  web:build:
+    desc: "Build the web UI (Node adapter output in web/eyegway-svelte/build)"
+    dir: "{{.WEB_DIR}}"
+    deps: [web:install]
+    cmds:
+      - yarn build
+
+  docker:build:
+    desc: "Build the server and web UI docker images"
+    vars:
+      EYEGWAY_VERSION:
+        sh: "{{.PYTHON}} -c 'import eyegway; print(eyegway.__version__)'"
+    cmds:
+      - docker build --rm -t eyecan/eyegway:{{.EYEGWAY_VERSION}} -f dockerfiles/server.eyegway.Dockerfile .
+      - docker tag eyecan/eyegway:{{.EYEGWAY_VERSION}} eyecan/eyegway:latest
+      - docker build --rm -t eyecan/eyegway-ui:{{.EYEGWAY_VERSION}} -f dockerfiles/webui.eyegway.Dockerfile .
+      - docker tag eyecan/eyegway-ui:{{.EYEGWAY_VERSION}} eyecan/eyegway-ui:latest
+
+  docker:push:
+    desc: "Push the server and web UI docker images to the Eyecan docker hub"
+    vars:
+      EYEGWAY_VERSION:
+        sh: "{{.PYTHON}} -c 'import eyegway; print(eyegway.__version__)'"
+    cmds:
+      - docker push eyecan/eyegway:{{.EYEGWAY_VERSION}}
+      - docker push eyecan/eyegway:latest
+      - docker push eyecan/eyegway-ui:{{.EYEGWAY_VERSION}}
+      - docker push eyecan/eyegway-ui:latest

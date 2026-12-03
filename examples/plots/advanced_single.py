@@ -10,7 +10,6 @@ from eyegway.hubs.viewers import ValueAccumulatorView
 from eyegway.utils.plotting import Plot
 
 if __name__ == "__main__":
-
     # Here we create the hub from which the data will be popped and
     # the one to which the data will be pushed
     rand_hub = MessageHub.create("random_walk")

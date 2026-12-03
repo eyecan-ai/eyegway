@@ -4,7 +4,7 @@
 	import type { ConfigurationUtils } from './ConfigurationUtils.js';
 	import { createEventDispatcher, onMount } from 'svelte';
 
-	export let config: ConfigurationUtils<any>;
+	export let config: ConfigurationUtils<{ id: number }>;
 
 	const dispatch = createEventDispatcher();
 

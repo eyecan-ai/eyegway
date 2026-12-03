@@ -1,11 +1,11 @@
 from __future__ import annotations
+
 import io
-import tifffile
+from abc import ABC, abstractclassmethod, abstractmethod
+
 import imageio.v3 as iio
 import numpy as np
-
-
-from abc import ABC, abstractclassmethod, abstractmethod
+import tifffile
 
 
 class ImageEncoder(ABC):
@@ -21,6 +21,7 @@ class ImageEncoder(ABC):
     def name(cls) -> str:
         pass
 
+    # pyrefly: ignore[bad-override]
     def __eq__(self, encoder: ImageEncoder) -> bool:
         return self.name() == encoder.name()
 
@@ -59,7 +60,7 @@ class JPEGImageEncoder(ImageEncoder):
 
     def encode(self, image: np.ndarray) -> bytes:
         buff = io.BytesIO()
-        iio.imwrite(buff, image, extension=".jpeg", **{"quality": self._quality})
+        iio.imwrite(buff, image, extension=".jpeg", quality=self._quality)
         return buff.getvalue()
 
     def decode(self, buff: bytes) -> np.ndarray:

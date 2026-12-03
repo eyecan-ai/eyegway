@@ -12,8 +12,8 @@ threading.Thread(target=rand_pusher.run_sync, daemon=True).start()
 # EXAMPLE CODE
 
 import time  # noqa
-from eyegway.hubs.viewers import ValueAccumulatorView  # noqa
-from eyegway.utils.plotting import Plot  # noqa
+from eyegway.hubs.viewers import ValueAccumulatorView
+from eyegway.utils.plotting import Plot
 
 stock_price = {"type": "scatter", "x": [], "y": []}
 plot_config = {"data": [stock_price]}
@@ -23,7 +23,7 @@ hub.clear()
 hub.push({"my_second_plot": plot.to_dict()})
 
 source_hub = MessageHub.create("stock_price_hub")
-print("Data generation and plot updating started...")  # noqa
+print("Data generation and plot updating started...")
 while True:
     accumulator = ValueAccumulatorView(keys=["time", "value"])
     data = accumulator._sync_view(source_hub)

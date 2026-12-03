@@ -7,7 +7,7 @@
 		Slider,
 		Separator,
 		TabGroup,
-		TabPage,
+		TabPage
 	} from 'svelte-tweakpane-ui';
 	import {
 		HSLStringToRGB,
@@ -117,9 +117,10 @@
 					on:change={(e) => {
 						if (e.detail.origin === 'internal') {
 							logoImage = e.detail.value;
-							if (logoImage && typeof logoImage !== 'string') {
-								// @ts-ignore
-								convertBlobToBase64(logoImage.src).then((value) => {
+							// An uploaded file arrives as a blob: URL, which only lives in this page:
+							// store it as a base64 data URL instead.
+							if (logoImage?.startsWith('blob:')) {
+								convertBlobToBase64(logoImage).then((value) => {
 									if (value) $styleConfiguration.eyegway.logo = value;
 								});
 							}

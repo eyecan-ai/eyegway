@@ -129,7 +129,6 @@ def pairs():
 
 
 class TestNumpyFormat:
-
     @pytest.mark.parametrize("repr, format, expected", formats())
     def test_parsing(self, repr: str, format: epn.NumpyFormat, expected: bool):
 
@@ -174,7 +173,6 @@ def conversions():
 
 
 class TestConversion:
-
     @pytest.mark.parametrize("repr, conversion, expected", conversions())
     def test_parsing(self, repr: str, conversion: ecp.NumpyConversion, expected: bool):
 
@@ -203,7 +201,6 @@ class TestConversion:
 
 
 class TestNumpyPackers:
-
     @pytest.mark.parametrize("message", valid_numpy_messages())
     def test_equality(self, message):
         # Multi Parser

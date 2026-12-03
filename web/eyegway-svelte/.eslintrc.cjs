@@ -14,6 +14,13 @@ module.exports = {
 		ecmaVersion: 2020,
 		extraFileExtensions: ['.svelte']
 	},
+	rules: {
+		// Allow `_`-prefixed names for deliberately unused values.
+		'@typescript-eslint/no-unused-vars': [
+			'error',
+			{ argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true }
+		]
+	},
 	env: {
 		browser: true,
 		es2017: true,

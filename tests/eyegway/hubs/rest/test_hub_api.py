@@ -7,7 +7,6 @@ import eyegway.packers.factory as epf
 
 
 class TestHubsRestAPI:
-
     @pytest.mark.asyncio
     async def test_lifecycle(self):
         api = erha.HubsRestAPI(config=eh.HubsConfig(redis_host="fakeredis"))
@@ -19,7 +18,6 @@ class TestHubsRestAPI:
         async with AsyncClient(
             transport=ASGITransport(app=api), base_url="http://test"
         ) as tc:
-
             response = await tc.post(f"/hubs/{hub_name}/clear_history")
             assert response.status_code == 200
 
@@ -39,6 +37,7 @@ class TestHubsRestAPI:
             for idx in range(data_to_send):
                 data = {"counter": idx}
                 packed = packer.pack(data)
+                # pyrefly: ignore[bad-argument-type]
                 response = await tc.post(f"/hubs/{hub_name}/push", data=packed)
                 assert response.status_code == 200
 
@@ -113,6 +112,7 @@ class TestHubsRestAPI:
             data_to_send = 10
             for idx in range(data_to_send):
                 packed = packer.pack({"counter": idx})
+                # pyrefly: ignore[bad-argument-type]
                 response = await tc.post(f"/hubs/{hub_name}/push", data=packed)
 
             response = await tc.get(f"/hubs/{hub_name}/history_size")
@@ -138,6 +138,7 @@ class TestHubsRestAPI:
             data_to_send = 10
             for idx in range(data_to_send):
                 packed = packer.pack({"counter": idx})
+                # pyrefly: ignore[bad-argument-type]
                 response = await tc.post(f"/hubs/{hub_name}/push", data=packed)
 
             response = await tc.get(f"/hubs/{hub_name}/buffer_size")
@@ -180,7 +181,7 @@ class TestHubsRestAPI:
                 response = await tc.delete(f"/hubs/{hub_name}/variables/{key}")
                 assert response.status_code == 200
 
-            for key in variables.keys():
+            for key in variables:
                 response = await tc.get(f"/hubs/{hub_name}/variables/{key}")
                 assert response.status_code == 200
                 assert response.json() is None

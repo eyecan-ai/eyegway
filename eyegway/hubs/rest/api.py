@@ -22,6 +22,7 @@ class HubsRestAPI(fa.FastAPI):
         config: eh.HubsConfig | None = None,
         root_path: str | None = None,
     ):
+        # pyrefly: ignore[bad-argument-type]
         super().__init__(root_path=root_path)
         self.config = config
         self._message_hubs_map: dict[str, eha.AsyncMessageHub] = {}
@@ -67,7 +68,7 @@ class HubsRestAPI(fa.FastAPI):
     async def health_check(self, response: fa.Response):
         try:
             ready = self._message_hubs_manager.redis.ping()
-        except Exception:
+        except Exception:  # noqa: BLE001 - any failure means not ready
             ready = False
 
         response.status_code = (

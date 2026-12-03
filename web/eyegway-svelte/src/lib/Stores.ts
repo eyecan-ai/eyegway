@@ -3,7 +3,7 @@ import { Parameters } from './Parameters.js';
 import type { Writable } from 'svelte/store';
 
 const defaultServerPreferences = {
-	host: Parameters.host,
+	host: Parameters.host
 };
 
 export const ServerPreferences = persisted('ServerPreferences', defaultServerPreferences);
@@ -20,4 +20,7 @@ const defaultHubsPreferences: HubsPreferences = {
 	activeHub: Parameters.defaultHubName
 };
 
-export const HubsPreferences: Writable<HubsPreferences> = persisted('HubsPreferences', defaultHubsPreferences);
+export const HubsPreferences: Writable<HubsPreferences> = persisted(
+	'HubsPreferences',
+	defaultHubsPreferences
+);

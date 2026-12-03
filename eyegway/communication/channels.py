@@ -65,9 +65,11 @@ class Channel(ABC):
         return payload
 
     def get(self, index: int) -> bytes | None:
+        # pyrefly: ignore[bad-return]
         return self.redis.lindex(self.channel_name, index)
 
     def slice(self, start: int, stop: int) -> list[bytes]:
+        # pyrefly: ignore[bad-return]
         return self.redis.lrange(self.channel_name, start, stop)
 
     def size(self) -> int:
