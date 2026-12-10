@@ -9,15 +9,15 @@
 		X
 	} from 'lucide-svelte';
 	import ViewGeneric from './views/ViewGeneric.svelte';
-	import { DataExtractor, type TileItem } from './PaneModel.js';
+	import { DataExtractor, type DataGenericType, type TileItem } from './PaneModel.js';
 	import GenericSettingsPanel from './settings/GenericSettingsPanel.svelte';
 
 	export let item: TileItem | null = null;
-	export let dataStream: any | null = null;
+	export let dataStream: unknown = null;
 	export let editable: boolean = false;
 	export let tips: string[] = [];
 
-	let extractedData: any | null = null;
+	let extractedData: DataGenericType | null = null;
 
 	const dispatch = createEventDispatcher();
 

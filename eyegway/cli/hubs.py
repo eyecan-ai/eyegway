@@ -91,7 +91,7 @@ def info(
 
     hub = ehs.MessageHub.create(name=hub_name)
 
-    with Live(auto_refresh=True) as live:
+    with Live(auto_refresh=True):
         console = rich.get_console()
         while True:
             if tick > 0:
@@ -116,6 +116,7 @@ def info(
                     value = hub.get_variable_value(variable)
                     variables_table.add_row(*[variable, Pretty(value)])
 
+                # pyrefly: ignore[bad-argument-type]
                 elements.append(variables_table)
 
             panel = Panel.fit(Group(*elements), title=f"Hub [green]{hub_name}[/] Info")
@@ -205,7 +206,8 @@ def history_freeze(
     hub = ehs.MessageHub.create(name=hub_name)
     hub.freeze_history(not unfreeze)
     rich.print(
-        f"Hub |[red]{hub_name}[/red]| history {'frozen' if not unfreeze else 'unfrozen'}!"
+        f"Hub |[red]{hub_name}[/red]| history "
+        f"{'frozen' if not unfreeze else 'unfrozen'}!"
     )
 
 
@@ -263,7 +265,8 @@ def buffer_freeze(
     hub = ehs.MessageHub.create(name=hub_name)
     hub.freeze_buffer(not unfreeze)
     rich.print(
-        f"Hub |[red]{hub_name}[/red]| buffer {'frozen' if not unfreeze else 'unfrozen'}!"
+        f"Hub |[red]{hub_name}[/red]| buffer "
+        f"{'frozen' if not unfreeze else 'unfrozen'}!"
     )
 
 
@@ -406,16 +409,16 @@ def variable_set(
     import rich
 
     import eyegway.hubs.sync as ehs
-    import eyegway.packers as ep
 
     hub = ehs.MessageHub.create(name=hub_name)
     try:
         value = ast.literal_eval(value)
-    except:
-        pass
+    except (ValueError, SyntaxError):
+        pass  # not a Python literal: keep the plain string
     hub.set_variable_value(variable_name, value)
     rich.print(
-        f"Hub |[red]{hub_name}[/red]| set variable [red]{variable_name}[/red] to [red]{value}[/red]!"
+        f"Hub |[red]{hub_name}[/red]| set variable "
+        f"[red]{variable_name}[/red] to [red]{value}[/red]!"
     )
 
 
@@ -441,17 +444,16 @@ def variable_get(
         help="Variable name",
     ),
 ):
-    import ast
 
     import rich
 
     import eyegway.hubs.sync as ehs
-    import eyegway.packers as ep
 
     hub = ehs.MessageHub.create(name=hub_name)
     value = hub.get_variable_value(variable_name)
     rich.print(
-        f"Hub |[red]{hub_name}[/red]| variable [red]{variable_name}[/red] = [red]{value}[/red]"
+        f"Hub |[red]{hub_name}[/red]| variable "
+        f"[red]{variable_name}[/red] = [red]{value}[/red]"
     )
 
 
@@ -477,12 +479,10 @@ def variable_delete(
         help="Variable name",
     ),
 ):
-    import ast
 
     import rich
 
     import eyegway.hubs.sync as ehs
-    import eyegway.packers as ep
 
     hub = ehs.MessageHub.create(name=hub_name)
     hub.delete_variable(variable_name)
@@ -510,7 +510,8 @@ def pack_info(
     import eyegway.packers as ep
     import eyegway.packers.factory as epf
 
-    data = open(filename, "rb").read()
+    with open(filename, "rb") as f:
+        data = f.read()
     unpacked = epf.PackersFactory.default().unpack(data)
     ep.MessagePacker.pretty_print(unpacked)
 
@@ -580,6 +581,7 @@ def stream_to(
         dataset = pls.SamplesSequence.from_underfolder(folder)
 
         # Filter keys if necessary
+        # pyrefly: ignore[bad-assignment]
         keys = keys.split(",") if keys is not None else []
         if len(keys) > 0:
             dataset = dataset.map(pst.StageKeysFilter(key_list=keys))
@@ -650,7 +652,7 @@ def stream_from(
         # Helper to check if value is an image
         def is_image(value: t.Any):
             return (
-                any([m.match(value) for m in images_format])
+                any(m.match(value) for m in images_format)
                 if isinstance(value, np.ndarray)
                 else False
             )
@@ -669,6 +671,7 @@ def stream_from(
                     min_height=image_resize,
                     min_width=image_resize,
                     border_mode=cv2.BORDER_CONSTANT,
+                    # pyrefly: ignore[unexpected-keyword]
                     value=[0, 0, 0],
                 ),
             ]
@@ -687,6 +690,7 @@ def stream_from(
             return image
 
         # Filter keys if necessary, if no keys are provided the viewer dies
+        # pyrefly: ignore[bad-assignment]
         keys = keys.split(",") if keys is not None else []
         if len(keys) == 0:
             loguru.logger.error("No keys to visualize")

@@ -1,5 +1,5 @@
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig, searchForWorkspaceRoot } from 'vite';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
 	plugins: [sveltekit()],
@@ -9,5 +9,5 @@ export default defineConfig({
 	ssr: {
 		noExternal: ['three']
 	},
-	envPrefix: 'EYEGWAY_',
+	envPrefix: 'EYEGWAY_'
 });

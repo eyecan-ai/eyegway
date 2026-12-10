@@ -65,7 +65,8 @@ class Plot:
         Saves the plot data to a JSON file.
 
         Args:
-            params_path (Path): The path to the JSON file where the plot parameters will be saved.
+            params_path (Path): The path to the JSON file where the plot
+                parameters will be saved.
         """
         import json
 
@@ -133,7 +134,8 @@ class Plot:
             params (Dict): A dictionary containing new plot parameters.
         """
         self.data = [
-            self._merge(o, n) for o, n in zip(self.data, params.get("data", []))
+            self._merge(o, n)
+            for o, n in zip(self.data, params.get("data", []), strict=False)
         ]
         self.layout = self._merge(self.layout, params.get("layout", self.layout))
         self.config = self._merge(self.config, params.get("config", self.config))

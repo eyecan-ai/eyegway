@@ -1,5 +1,3 @@
-import typing as t
-
 import pytest
 import redis.asyncio as aioredis
 
@@ -185,7 +183,7 @@ class TestMessageHub:
         assert len(await _hub().list_variables()) == 0
 
         variables = {"alpha": 1, "beta": False, "gamma": 3.14}
-        for key, value in variables.items():
+        for key in variables:
             assert await _hub().get_variable_value(key) is None
 
         for key, value in variables.items():
@@ -202,23 +200,23 @@ class TestMessageHub:
 
         assert len(await _hub().list_variables()) == len(variables)
 
-        for key in variables.keys():
-            assert await _hub().get_variable_value(key) == variables[key]
+        for key, value in variables.items():
+            assert await _hub().get_variable_value(key) == value
 
         assert len(await _hub().list_variables()) == len(variables)
 
-        for key in variables.keys():
-            assert await _hub().get_variable_value(key) == variables[key]
+        for key, value in variables.items():
+            assert await _hub().get_variable_value(key) == value
 
-        for key in variables.keys():
+        for key in variables:
             await _hub().delete_variable(key)
 
-        for key in variables.keys():
+        for key in variables:
             assert await _hub().get_variable_value(key) is None
 
     @pytest.mark.asyncio
     async def test_factory_only_creation(self):
-        hub = eha.AsyncMessageHub.create("test")
+        eha.AsyncMessageHub.create("test")
 
     @pytest.mark.asyncio
     async def test_factory(self):
@@ -291,4 +289,4 @@ class TestMessageHubManager:
         assert len(await manager.list()) == 0
 
     def test_creation(self):
-        hub = eha.AsyncMessageHubManager.create()
+        eha.AsyncMessageHubManager.create()

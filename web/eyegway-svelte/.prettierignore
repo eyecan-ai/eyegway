@@ -2,3 +2,6 @@
 pnpm-lock.yaml
 package-lock.json
 yarn.lock
+
+# Vendored, minified third-party assets
+static/css/bulma.min.css

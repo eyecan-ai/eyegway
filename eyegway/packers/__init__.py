@@ -109,7 +109,9 @@ class MessagePacker(Packer, pyd.BaseModel):
             strict_map_key=False,
         )
 
+    # pyrefly: ignore[bad-override-param-name]
     def pack(self, obj) -> bytes:
+        # pyrefly: ignore[bad-return]
         return self._packer.pack(obj)
 
     def unpack(self, buff: bytes) -> t.Any:

@@ -10,9 +10,11 @@ class LoguruTimer:
         self.end = 0
 
     def __enter__(self):
+        # pyrefly: ignore[bad-assignment]
         self.start = time.time()
         return self
 
     def __exit__(self, exc_type, exc_value, traceback):
+        # pyrefly: ignore[bad-assignment]
         self.end = time.time()
         loguru.logger.trace(f"{self.name} took {self.end - self.start:.3f} seconds")

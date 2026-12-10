@@ -2212,7 +2212,6 @@ __metadata:
     remeda: "npm:^2.17.4"
     svelte: "npm:^4.2.7"
     svelte-check: "npm:^3.6.0"
-    svelte-grid-extended: "npm:^1.1.4"
     svelte-jsoneditor: "npm:^0.21.5"
     svelte-persisted-store: "npm:^0.9.1"
     svelte-plotly.js: "npm:^1.2.0"
@@ -4286,13 +4285,6 @@ __metadata:
     "@floating-ui/core": "npm:^1.5.0"
     "@floating-ui/dom": "npm:^1.5.3"
   checksum: 10c0/63f2a7aadc7b2f8bb0736e034a4e1344918139d9572d852a8b34841691b99fbb62f066f17dff22fcb04e24b18ce2767dfa858eb7bc925036af0c9b1a70d4b135
-  languageName: node
-  linkType: hard
-
-"svelte-grid-extended@npm:^1.1.4":
-  version: 1.1.4
-  resolution: "svelte-grid-extended@npm:1.1.4"
-  checksum: 10c0/d8e34b4f84a2d280ae499ad281712ef8fdf3751ed72dc3cce401602ef8c95641b438b9b11718d9952720a8ddcc77ce35b753df1ad633753ff26b65f629b349a6
   languageName: node
   linkType: hard
 

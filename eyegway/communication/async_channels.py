@@ -65,9 +65,11 @@ class AsyncChannel(ABC):
         return payload
 
     async def get(self, index: int) -> bytes | None:
+        # pyrefly: ignore[bad-return]
         return await self.redis.lindex(self.channel_name, index)
 
     async def slice(self, start: int, stop: int) -> list[bytes]:
+        # pyrefly: ignore[bad-return]
         return await self.redis.lrange(self.channel_name, start, stop)
 
     async def size(self) -> int:

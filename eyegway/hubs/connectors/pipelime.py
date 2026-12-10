@@ -13,11 +13,13 @@ def model3d_converter(item: pli.Model3DItem) -> t.Any:
         pcd = item()
         return {
             "eyegway_custom": "pointcloud",
+            # pyrefly: ignore[missing-attribute]
             "vertices": pcd.vertices.astype(np.float32),
+            # pyrefly: ignore[missing-attribute]
             "colors": (pcd.colors[:, :3] / 255.0).astype(np.float32),
         }
     else:
-        raise Exception("Unknown item type")  # pragma: no cover
+        raise TypeError("Unknown item type")  # pragma: no cover
 
 
 DEFAULT_ITEM_TO_PLAINDATA = {
@@ -44,13 +46,14 @@ PlainDataToItemCallable = t.Callable[[t.Any], pli.Item]
 class PipelimeHubConnector(ehc.HubConnector):
     def __init__(
         self,
-        item_to_plaindata: list[tuple[type, ItemToPlainDataCallable]] = [],
-        plaindata_to_item: list[tuple[type, PlainDataToItemCallable]] = [],
+        item_to_plaindata: list[tuple[type, ItemToPlainDataCallable]] | None = None,
+        plaindata_to_item: list[tuple[type, PlainDataToItemCallable]] | None = None,
     ):
-        self.custom_item_to_plaindata = item_to_plaindata
-        self.custom_plaindata_to_item = plaindata_to_item
+        self.custom_item_to_plaindata = item_to_plaindata or []
+        self.custom_plaindata_to_item = plaindata_to_item or []
 
     def item_to_plaindata(self) -> dict[type, ItemToPlainDataCallable]:
+        # pyrefly: ignore[bad-return]
         return {**DEFAULT_ITEM_TO_PLAINDATA, **dict(self.custom_item_to_plaindata)}
 
     def plaindata_to_item(self) -> dict[type, PlainDataToItemCallable]:
@@ -68,7 +71,7 @@ class PipelimeHubConnector(ehc.HubConnector):
                     try:
                         output_data[key] = converter(item)
                         break
-                    except Exception as e:  # pragma: no cover
+                    except Exception as e:  # noqa: BLE001  # pragma: no cover
                         loguru.logger.error(
                             f"Error converting {key} [{type(item)}] to plain data: {e}"
                         )
@@ -87,7 +90,7 @@ class PipelimeHubConnector(ehc.HubConnector):
                     try:
                         output_data[key] = converter(value)
                         break
-                    except Exception as e:  # pragma: no cover
+                    except Exception as e:  # noqa: BLE001  # pragma: no cover
                         loguru.logger.error(
                             f"Error converting {key} [{type(value)}] to item: {e}"
                         )

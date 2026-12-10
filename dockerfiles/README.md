@@ -1,6 +1,6 @@
 # :whale: Running Eyegway With Docker
 
-Three docker images are provided to run Eyegway with Docker:
+Two docker images are provided to run Eyegway with Docker:
 
 ```bash
 # Eyegway server

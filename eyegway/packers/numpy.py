@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import ast
+import types
 import typing as t
 
 import msgpack
@@ -14,8 +15,8 @@ from eyegway.packers import (
 )
 from eyegway.packers.images import ImageEncoder, ImageEncodersMap
 
-MatchShape = t.Union[t.Sequence, type(...)]
-MatchDtype = t.Union[np.dtype, type(...)]
+MatchShape = t.Sequence | types.EllipsisType
+MatchDtype = np.dtype | types.EllipsisType
 
 
 def numpy_dtype_conversion(v):
@@ -28,6 +29,7 @@ class NumpyFormat(pyd.BaseModel):
     shape: MatchShape
     dtype: t.Annotated[MatchDtype, pyd.BeforeValidator(numpy_dtype_conversion)]
 
+    # pyrefly: ignore[bad-override]
     def __eq__(self, format: NumpyFormat) -> bool:
         return self.shape == format.shape and self.dtype == format.dtype
 
@@ -57,16 +59,14 @@ class NumpyFormat(pyd.BaseModel):
                     if s is not ... and array.shape[i] != s:
                         return False
 
-        if self.dtype is not ...:
-            if array.dtype != self.dtype:
-                return False
-        return True
+        return self.dtype is ... or array.dtype == self.dtype
 
 
 class NumpyConversion(pyd.BaseModel, arbitrary_types_allowed=True):
     numpy_format: NumpyFormat
     image_encoder: ImageEncoder
 
+    # pyrefly: ignore[bad-override]
     def __eq__(self, conversion: NumpyConversion) -> bool:
         return (
             self.numpy_format == conversion.numpy_format

@@ -16,9 +16,9 @@
 	 * Parse value to fixed number of decimals. Manage also BigInts and evantual errors
 	 * @param number
 	 */
-	function parsedValue(number: any, numFractionDigits: number) {
+	function parsedValue(number: number | bigint, numFractionDigits: number) {
 		try {
-			const value = parseFloat(number);
+			const value = parseFloat(String(number));
 			return value.toFixed(numFractionDigits);
 		} catch (e) {
 			console.error('Error parsing value in ViewMatrix', e);

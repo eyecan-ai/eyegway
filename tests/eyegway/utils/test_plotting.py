@@ -4,7 +4,6 @@ from eyegway.utils.plotting import Plot
 
 
 class TestPlot:
-
     def test_plot_initialization(self):
         plot = Plot()
         assert plot.data == []

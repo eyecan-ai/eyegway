@@ -4,7 +4,7 @@
 	import HubSelector from './HubSelector.svelte';
 	import { EllipsisVertical } from 'lucide-svelte';
 
-	export let data: any | null = null;
+	export let data: unknown = null;
 	export let hubName: string | null = $HubsPreferences.activeHub;
 </script>
 

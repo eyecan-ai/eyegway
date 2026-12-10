@@ -94,7 +94,9 @@ export class Image2UrlDecoder {
 	private constructor() {}
 
 	buildUrl(data: Uint8Array, type: string): string {
-		const buffer = Array.from(data).map((byte) => String.fromCharCode(byte)).join('');
+		const buffer = Array.from(data)
+			.map((byte) => String.fromCharCode(byte))
+			.join('');
 		const imageUrl = `data:{${type}};base64,` + btoa(buffer);
 		return imageUrl;
 	}

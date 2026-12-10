@@ -1,0 +1,48 @@
+schema_version: 1
+complete: true
+artifacts:
+  - id: eyegway-python
+    name: Eyegway Python distribution
+    type: python-package
+    formats: [wheel, sdist]
+    distribution: eyecan-eyegway
+    description: >-
+      Python package and eyegway CLI used by Python developers to push data to
+      and pull data from named hubs stored in Redis-compatible servers, and to
+      serve the hubs through a REST API.
+    interface:
+      description: >-
+        Import eyegway.hubs.sync or eyegway.hubs.asyn, or invoke the eyegway CLI
+        (eyegway hubs ...). The README documents installation, configuration
+        through eyegway_hubs_* environment variables, and usage.
+      reference: README.md
+
+  - id: eyegway-server
+    name: Eyegway REST server image
+    type: docker-image
+    image_repository: eyecan/eyegway
+    description: >-
+      Container image running the Eyegway hubs REST API with uvicorn, used by
+      the web UI and by HTTP clients that cannot connect to Redis directly.
+    interface:
+      description: >-
+        The entrypoint is uvicorn serving the HubsRestAPI factory on 0.0.0.0, so
+        uvicorn options such as --port, --workers, --root-path, --ssl-keyfile and
+        --ssl-certfile are passed as container arguments. Redis connection settings
+        are read from eyegway_hubs_* environment variables; a reachable Redis,
+        Dragonfly or KeyDB instance is required.
+      reference: dockerfiles/README.md
+
+  - id: eyegway-ui
+    name: Eyegway web UI image
+    type: docker-image
+    image_repository: eyecan/eyegway-ui
+    description: >-
+      Container image serving the Svelte monitoring web UI that visualizes the
+      data of Eyegway hubs by calling the REST server from the browser.
+    interface:
+      description: >-
+        The image runs the Node build of the UI on port 3000. Its public settings,
+        such as the REST server address, are PUBLIC_EYEGWAY_* environment variables
+        read when the container starts; see the example environment file.
+      reference: web/eyegway-svelte/.env.example

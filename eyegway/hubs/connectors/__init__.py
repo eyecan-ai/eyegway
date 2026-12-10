@@ -3,7 +3,6 @@ from abc import ABC, abstractmethod
 
 
 class HubConnector(ABC):
-
     @abstractmethod
     def world_to_hub(self, data: t.Any) -> t.Any:
         pass

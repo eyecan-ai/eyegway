@@ -8,7 +8,6 @@ from .commons import invalid_messages, valid_messages
 
 
 class TestPackersFactory:
-
     @pytest.mark.parametrize("message", valid_messages())
     def test_packer_smart_images(self, message):
         pickpacker = epf.PackersFactory.create("smart_images")
